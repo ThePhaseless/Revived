@@ -46,7 +46,7 @@ function getLaunchFile(manifest) {
     var shipping = /-Shipping.exe$/i;
     var binaries = /Binaries(\\|\/)Win64(\\|\/)(.*)\.exe/i;
     // Unreal ships these next to the game, they never are the game itself
-    var helpers = /(CrashReportClient[^\\\/]*|EpicWebHelper|UnrealCEFSubProcess)\.exe$/i;
+    var helpers = /(CrashReportClient|EpicWebHelper|UnrealCEFSubProcess)[^\\\/]*\.exe$/i;
     for (var file in manifest["files"]) {
         // Check if the executable is in the binaries folder
         if (binaries.test(file) && !helpers.test(file)) {

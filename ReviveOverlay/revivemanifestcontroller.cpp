@@ -247,6 +247,9 @@ CReviveManifestController::~CReviveManifestController()
 
 bool CReviveManifestController::Init()
 {
+	// Dead support apps have to be gone before library apps with the same name are registered
+	LoadSupportApps();
+
 	bool bSuccess = LoadDocument();
 
 	if (!bSuccess)
@@ -261,7 +264,6 @@ bool CReviveManifestController::Init()
 	// Add application manifest
 	AddApplicationManifest(m_appFile);
 #endif
-	LoadSupportApps();
 
 	// Ensure the auto-launch flag is set
 	if (vr::VRApplications() && vr::VRApplications()->SetApplicationAutoLaunch(AppKey, true) != vr::VRApplicationError_None)
