@@ -1,0 +1,17 @@
+{
+    "applications": [
+        {
+            "app_key": "revive.app.oculus-touch-tutorial",
+            "action_manifest_path": "Input/action_manifest.json",
+            "arguments": "/app oculus-touch-tutorial /base \"Support/oculus-touch-tutorial/WindowsNoEditor/TouchNUX/Binaries/Win64/TouchNUX-Win64-Shipping.exe\" -gamemode=nux",
+            "binary_path_windows": "ReviveInjector.exe",
+            "image_path": "SupportAssets/oculus-touch-tutorial/cover_landscape_image.jpg",
+            "launch_type": "binary",
+            "strings": {
+                "en_us": {
+                    "name": "Oculus Touch Tutorial"
+                }
+            }
+        }
+    ]
+}

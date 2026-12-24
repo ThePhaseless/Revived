@@ -1,0 +1,17 @@
+{
+    "applications": [
+        {
+            "app_key": "revive.app.oculus-dreamdeck-nux",
+            "action_manifest_path": "Input/action_manifest.json",
+            "arguments": "/app oculus-dreamdeck-nux /base \"Support/oculus-dreamdeck-nux/Dreamdeck/Binaries/Win64/Dreamdeck-Win64-Shipping.exe\" -vr -dreamdeck=NUX",
+            "binary_path_windows": "ReviveInjector.exe",
+            "image_path": "SupportAssets/oculus-dreamdeck-nux/cover_landscape_image.jpg",
+            "launch_type": "binary",
+            "strings": {
+                "en_us": {
+                    "name": "Oculus Dreamdeck"
+                }
+            }
+        }
+    ]
+}

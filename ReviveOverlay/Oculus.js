@@ -4,6 +4,14 @@ function decodeHtml(str) {
   });
 };
 
+function removeMissingSupportApps() {
+    // Iterate backwards so we can remove elements while iterating
+    for (var i = coverModel.count - 1; i >= 0; i--) {
+        if (!Revive.isSupportAppAvailable(coverModel.get(i).appKey))
+            coverModel.remove(i);
+    }
+}
+
 function createObjects() {
     //create folderListModels for each folder
     for (var index in Revive.Libraries) {
@@ -37,9 +45,11 @@ function getLaunchFile(manifest) {
     // Find the true executable for Unreal Engine games
     var shipping = /-Shipping.exe$/i;
     var binaries = /Binaries(\\|\/)Win64(\\|\/)(.*)\.exe/i;
+    // Unreal ships these next to the game, they never are the game itself
+    var helpers = /(CrashReportClient[^\\\/]*|EpicWebHelper|UnrealCEFSubProcess)\.exe$/i;
     for (var file in manifest["files"]) {
         // Check if the executable is in the binaries folder
-        if (binaries.test(file)) {
+        if (binaries.test(file) && !helpers.test(file)) {
             launch = file;
 
             // If we found the shipping executable we can immediately stop looking

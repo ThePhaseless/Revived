@@ -13,7 +13,11 @@ Rectangle {
 
     property bool settingsVisible: false
 
-    Component.onCompleted: Oculus.createObjects();
+    Component.onCompleted: {
+        // At this point the model only holds the support apps
+        Oculus.removeMissingSupportApps();
+        Oculus.createObjects();
+    }
 
     FolderListModel {
         id: assetsModel

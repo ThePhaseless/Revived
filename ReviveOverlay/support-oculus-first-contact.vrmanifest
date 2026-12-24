@@ -1,0 +1,17 @@
+{
+    "applications": [
+        {
+            "app_key": "revive.app.oculus-first-contact",
+            "action_manifest_path": "Input/action_manifest.json",
+            "arguments": "/app oculus-first-contact /base \"Support/oculus-touch-tutorial/WindowsNoEditor/TouchNUX/Binaries/Win64/TouchNUX-Win64-Shipping.exe\" -gamemode=\"experienceonly\"",
+            "binary_path_windows": "ReviveInjector.exe",
+            "image_path": "SupportAssets/oculus-first-contact/cover_landscape_image.jpg",
+            "launch_type": "binary",
+            "strings": {
+                "en_us": {
+                    "name": "Oculus First Contact"
+                }
+            }
+        }
+    ]
+}

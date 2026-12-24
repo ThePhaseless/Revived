@@ -51,6 +51,7 @@ public:
 	Q_INVOKABLE bool launchApplication(const QString &canonicalName);
 	Q_INVOKABLE bool isApplicationInstalled(const QString &canonicalName);
 	Q_INVOKABLE bool fileExists(const QString &url);
+	Q_INVOKABLE bool isSupportAppAvailable(const QString &canonicalName);
 
 signals:
 	void LibraryChanged();
@@ -62,11 +63,12 @@ private:
 	bool GetDefaultLibraryPath(wchar_t* path, uint32_t length);
 	bool GetLibraries(QStringList &id_array, QStringList & path_array);
 	bool AddApplicationManifest(QFile& file);
+	void RemoveApplicationManifest(const QString& filePath);
+	void LoadSupportApps();
 	bool LaunchSupportApp(const QString& appKey);
 
 	QFile m_appFile;
 	QFile m_manifestFile;
-	QFile m_supportFile;
 	QDir m_appManifests;
 	QJsonObject m_manifest;
 	QMap<QString, QString> m_supportArgs;

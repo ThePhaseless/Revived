@@ -20,6 +20,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ReviveOverlay: saving the settings page no longer empties the game list on the next start.
 - ReviveOverlay: until a runtime is saved, the settings page shows the one that is actually used. The tray toggle now saves its choice, so games started from SteamVR follow it.
 - ReviveOverlay: games whose executable is gone no longer get a tile.
+- ReviveOverlay: Unreal games without a shipping executable no longer start their crash reporter or web helper instead of the game.
+- ReviveOverlay: First Contact, Touch Tutorial, Dreamdeck and Oculus Home only get a tile when their support files exist, so versions installed as library apps start.
 - ReviveOverlay, ReviveInjector: libraries whose path is stored as an NT volume GUID are found.
 - ReviveOverlay: desktop shortcuts work when OpenXR is selected.
 - Installer: the Visual C++ runtime is installed again.
