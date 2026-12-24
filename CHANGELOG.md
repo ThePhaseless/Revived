@@ -10,11 +10,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - GitHub Actions workflow that builds the runtimes, overlay and installer on every push.
+- Revive: diagnostic log `LibRevive_<game>.txt` in the data folder, with the headset's field of view and eye transforms, the texture sizes the game requests, created swapchains and changes to the submitted eye layers.
+- ReviveInjector: `/openvr` forces the OpenVR runtime, like `/openxr` forces OpenXR. hook.cmd uses it when OpenVR is chosen.
 
 ### Fixed
 
 - Revive: input focus, dashboard visibility and connected controllers are re-read on every session status poll, so a game no longer stays without input focus after the SteamVR dashboard closes (Lone Echo II's UI pointer not coming back).
 - Revive: pose conversion falls back to predicting from the current time when the compositor has no poses for the requested frame, no longer divides by a zero time step, reports non-finite poses as untracked and holds the last known pose on tracking loss.
+- ReviveOverlay: saving the settings page no longer empties the game list on the next start.
+- ReviveOverlay: until a runtime is saved, the settings page shows the one that is actually used. The tray toggle now saves its choice, so games started from SteamVR follow it.
+- ReviveOverlay: games whose executable is gone no longer get a tile.
+- ReviveOverlay, ReviveInjector: libraries whose path is stored as an NT volume GUID are found.
+- Installer: the Visual C++ runtime is installed again.
 - Build fixes for VS2022.
 
 ## [3.4.0] - 2026-04-24
