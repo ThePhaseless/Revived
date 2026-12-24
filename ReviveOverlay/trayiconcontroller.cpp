@@ -1,6 +1,7 @@
 #include "trayiconcontroller.h"
 #include "openvroverlaycontroller.h"
 #include "revivemanifestcontroller.h"
+#include "settingscontroller.h"
 #include "updatechecker.h"
 #include "windowsservices.h"
 #include "oculusoauthtokencontroller.h"
@@ -54,6 +55,11 @@ bool CTrayIconController::Init()
 
 	QAction* action = m_trayIconMenu.addAction("Use OpenXR runtime");
 	action->setCheckable(true);
+	auto syncRuntime = [action]() {
+		action->setChecked(CSettingsController::SharedInstance()->runtimePreference() == CSettingsController::OpenXR);
+	};
+	syncRuntime();
+	QObject::connect(CSettingsController::SharedInstance(), &CSettingsController::settingsChanged, action, syncRuntime);
 	QObject::connect(action, SIGNAL(triggered(bool)), this, SLOT(openxr(bool)));
 	m_trayIconMenu.addSeparator();
 	m_trayIconMenu.addAction("&Open library", this, SLOT(show()));
@@ -119,7 +125,8 @@ void CTrayIconController::quit()
 
 void CTrayIconController::openxr(bool checked)
 {
-	CReviveManifestController::SharedInstance()->UseOpenXR(checked);
+	// SteamVR starts games without going through the overlay, so the injector has to find the choice in the settings
+	CSettingsController::SharedInstance()->saveRuntimePreference(checked);
 }
 
 void CTrayIconController::inject()
