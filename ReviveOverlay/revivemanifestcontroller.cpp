@@ -296,15 +296,19 @@ bool CReviveManifestController::Init()
 	// Get the library path
 	QString libraryOverride = revSettings.value(QStringLiteral("GamesLibraryPath")).toString();
 	QStringList path_array;
+	GetLibraries(m_lstLibraries, path_array);
 	if (!libraryOverride.isEmpty()) {
-		if (QDir(libraryOverride).exists()) {
-			path_array << libraryOverride;
+		// The injector finds a library by its id, so the override has to be one of the registered libraries
+		int index = 0;
+		while (index < path_array.size() && QDir(path_array.at(index)) != QDir(libraryOverride))
+			index++;
+		if (index < path_array.size()) {
+			m_lstLibraries = QStringList(m_lstLibraries.at(index));
+			path_array = QStringList(path_array.at(index));
 		} else {
-			qWarning("Configured GamesLibraryPath does not exist, falling back to auto-detection");
+			qWarning("Configured GamesLibraryPath is not an Oculus library, falling back to auto-detection");
 		}
 	}
-	if (path_array.isEmpty())
-		GetLibraries(m_lstLibraries, path_array);
 
 	if (!path_array.isEmpty())
 	{
@@ -475,6 +479,11 @@ bool CReviveManifestController::launchApplication(const QString &canonicalName)
 			return LaunchInjector(app["arguments"].toString());
 	}
 	return false;
+}
+
+bool CReviveManifestController::fileExists(const QString &url)
+{
+	return QFile::exists(QUrl(url).toLocalFile());
 }
 
 bool CReviveManifestController::isApplicationInstalled(const QString &canonicalName)

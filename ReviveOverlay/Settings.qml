@@ -427,7 +427,8 @@ Rectangle {
                 onClicked: {
                     AppSettings.setRuntimePreference(previewRuntime === "OpenXR" ? 1 : 0)
                     AppSettings.setMetaHorizonPath(previewMetaPath)
-                    AppSettings.setGamesLibraryPath(previewLibPath)
+                    // An empty path means auto-detection, saving the detected path would hide every other library
+                    AppSettings.setGamesLibraryPath(previewLibPath === AppSettings.detectedGamesLibraryPath() ? "" : previewLibPath)
                     AppSettings.setAccentColor(previewAccent)
                     AppSettings.setBorderColor(previewBorder)
                     AppSettings.setSettingsBackgroundColor(previewSettingsBackground)
