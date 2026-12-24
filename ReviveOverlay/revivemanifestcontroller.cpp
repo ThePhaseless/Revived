@@ -297,7 +297,8 @@ bool CReviveManifestController::Init()
 	QString libraryOverride = revSettings.value(QStringLiteral("GamesLibraryPath")).toString();
 	QStringList path_array;
 	GetLibraries(m_lstLibraries, path_array);
-	if (!libraryOverride.isEmpty()) {
+	// Older versions saved the detected default as an override, which would hide every other library
+	if (!libraryOverride.isEmpty() && QDir(libraryOverride) != QDir(DetectDefaultLibraryPath())) {
 		// The injector finds a library by its id, so the override has to be one of the registered libraries
 		int index = 0;
 		while (index < path_array.size() && QDir(path_array.at(index)) != QDir(libraryOverride))

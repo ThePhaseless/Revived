@@ -68,6 +68,12 @@ void CSettingsController::saveRuntimePreference(bool openXR)
 	emit settingsChanged();
 }
 
+bool CSettingsController::isOpenXRSaved() const
+{
+	QSettings reg(QStringLiteral("HKEY_CURRENT_USER\\Software\\Revived"), QSettings::NativeFormat);
+	return reg.value(QStringLiteral("RuntimePreference")).toString() == QStringLiteral("OpenXR");
+}
+
 QString CSettingsController::apply()
 {
 	if (!m_metaHorizonPath.isEmpty() && !QDir(m_metaHorizonPath).exists())

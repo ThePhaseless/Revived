@@ -10,7 +10,7 @@ bool WindowsServices::CreateShortcut(QString shortcutPath, QString exePath, QStr
 {
 	QString shortcut = QDir::toNativeSeparators(shortcutPath);
 	QString exe = QDir::toNativeSeparators(exePath);
-	QString args = QDir::toNativeSeparators(arguments);
+	QString args = arguments;
 	QString ico = QDir::toNativeSeparators(icon);
 
 	Microsoft::WRL::ComPtr<IShellLink> shellLink;

@@ -10,7 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - GitHub Actions workflow that builds the runtimes, overlay and installer on every push.
-- Revive: diagnostic log `LibRevive_<game>.txt` in the data folder, with the headset's field of view and eye transforms, the texture sizes the game requests, created swapchains and changes to the submitted eye layers.
+- Revive (OpenVR runtime only): diagnostic log `LibRevive_<game>.txt` in the data folder, with the headset's field of view and eye transforms, the texture sizes the game requests, created swapchains and changes to the submitted eye layers.
 - ReviveInjector: `/openvr` forces the OpenVR runtime, like `/openxr` forces OpenXR. hook.cmd uses it when OpenVR is chosen.
 
 ### Fixed
@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - ReviveOverlay: until a runtime is saved, the settings page shows the one that is actually used. The tray toggle now saves its choice, so games started from SteamVR follow it.
 - ReviveOverlay: games whose executable is gone no longer get a tile.
 - ReviveOverlay, ReviveInjector: libraries whose path is stored as an NT volume GUID are found.
+- ReviveOverlay: desktop shortcuts work when OpenXR is selected.
 - Installer: the Visual C++ runtime is installed again.
 - Build fixes for VS2022.
 

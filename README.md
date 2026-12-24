@@ -16,7 +16,7 @@ This repository ([ThePhaseless/Revived](https://github.com/ThePhaseless/Revived)
 - **Runtime choice:** the settings page shows the runtime that is really used, and the tray toggle applies to games started from SteamVR too. `ReviveInjector.exe` also accepts `/openvr`.
 - **Game library:** saving the settings page no longer empties the game list, deleted games no longer keep a tile, and libraries stored as a volume GUID are found.
 - **Installer:** the Visual C++ runtime is installed; the installer looked for it under the wrong name.
-- **Diagnostic log:** `LibRevive_<game>.txt` in the data folder (`%LOCALAPPDATA%\Revived`, or `%LOCALAPPDATA%\Revive` for upgraded installs) records the headset's field of view and the resolution a game renders at.
+- **Diagnostic log:** `LibRevive_<game>.txt` in the data folder (`%LOCALAPPDATA%\Revived`, or `%LOCALAPPDATA%\Revive` for upgraded installs) records the headset's field of view and the resolution a game renders at. Only the OpenVR runtime writes it.
 - **VS2022 build fixes.**
 - **Automatic builds:** every push is built by [GitHub Actions](https://github.com/ThePhaseless/Revived/actions/workflows/build.yml). Open a run and download the installer or the runtime binaries from its Artifacts section (requires signing in to GitHub). These builds are untested nightlies, the installer will warn about that.
 

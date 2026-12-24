@@ -103,14 +103,10 @@ int main(int argc, char *argv[])
 	if (!COculusOauthTokenController::SharedInstance()->Init())
 		qDebug("Failed to initialize the Oculus OAuth token");
 
-	// Apply persisted runtime preference
-	CReviveManifestController::SharedInstance()->UseOpenXR(
-		CSettingsController::SharedInstance()->runtimePreference() == CSettingsController::OpenXR
-	);
+	// Apply persisted runtime preference, without one games keep starting through SteamVR and the injector picks the runtime
+	CReviveManifestController::SharedInstance()->UseOpenXR(CSettingsController::SharedInstance()->isOpenXRSaved());
 	QObject::connect(CSettingsController::SharedInstance(), &CSettingsController::settingsChanged, []() {
-		CReviveManifestController::SharedInstance()->UseOpenXR(
-			CSettingsController::SharedInstance()->runtimePreference() == CSettingsController::OpenXR
-		);
+		CReviveManifestController::SharedInstance()->UseOpenXR(CSettingsController::SharedInstance()->isOpenXRSaved());
 	});
 
 	// Create a QML engine.

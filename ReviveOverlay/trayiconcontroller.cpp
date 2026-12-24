@@ -144,7 +144,7 @@ void CTrayIconController::shortcut()
 	if (file.isNull())
 		return;
 
-	QString args = file;
+	QString args = QDir::toNativeSeparators(file);
 	if (CReviveManifestController::SharedInstance()->UsingOpenXR())
 		args.prepend("/openxr ");
 
