@@ -215,7 +215,7 @@ install:
   Pop $0
   
   ; Install redistributable
-  ExecWait '"$INSTDIR\vcredist_x64.exe" /install /quiet'
+  ExecWait '"$INSTDIR\vc_redist.x64.exe" /install /quiet /norestart'
   
   ; Execute the dashboard to add the application manifest
   ExecWait '"$INSTDIR\ReviveOverlay.exe" -manifest'
