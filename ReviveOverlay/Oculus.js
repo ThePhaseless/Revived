@@ -136,6 +136,16 @@ function verifyAppManifest(appKey) {
         Revive.removeManifest(appKey);
 }
 
+function isGameOnDisk(manifest, manifestURL) {
+    if (!manifest["launchFile"])
+        return true;
+
+    // Manifests are in <library>/Manifests/, games in <library>/Software/<name>/
+    var path = manifest["canonicalName"] + "/" + manifest["launchFile"].replace(/\\/g, "/");
+    var libraryURL = manifestURL.toString().replace(/Manifests\/[^\/]*$/, "");
+    return Revive.fileExists(libraryURL + "Software/" + path.split("/").map(encodeURIComponent).join("/"));
+}
+
 function loadManifest(manifestURL, library) {
     var xhr = new XMLHttpRequest;
     xhr.onreadystatechange = function () {
@@ -145,6 +155,10 @@ function loadManifest(manifestURL, library) {
             // Add the application manifest to the Revive manifest and include their cover.
             if (manifest["packageType"] == "APP" && !manifest["isCore"] && !manifest["thirdParty"]) {
                 console.log("Found application " + manifest["canonicalName"]);
+                if (!isGameOnDisk(manifest, manifestURL)) {
+                    console.log("Skipping " + manifest["canonicalName"] + ", its executable is missing");
+                    return;
+                }
                 var cover = Revive.BaseURL + "CoreData/Software/StoreAssets/" + manifest["canonicalName"] + "_assets/cover_square_image.jpg";
                 coverModel.append({coverURL: cover, libraryId: library, appKey: manifest["canonicalName"], appId: manifest["appId"]});
                 if (!Revive.isApplicationInstalled(manifest["canonicalName"]))
