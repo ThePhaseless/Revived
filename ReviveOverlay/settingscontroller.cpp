@@ -48,13 +48,24 @@ void CSettingsController::load()
 {
 	QSettings reg(QStringLiteral("HKEY_CURRENT_USER\\Software\\Revived"), QSettings::NativeFormat);
 	QString runtime = reg.value(QStringLiteral("RuntimePreference")).toString();
-	m_runtime = (runtime == QStringLiteral("OpenXR")) ? OpenXR : OpenVR;
+	if (runtime.isEmpty())
+		m_runtime = IsOpenXRRuntimeInstalled() ? OpenXR : OpenVR;
+	else
+		m_runtime = (runtime == QStringLiteral("OpenXR")) ? OpenXR : OpenVR;
 	m_metaHorizonPath = reg.value(QStringLiteral("MetaHorizonPath")).toString();
 	m_gamesLibraryPath = reg.value(QStringLiteral("GamesLibraryPath")).toString();
 	m_accentColor = coerceColor(reg.value(QStringLiteral("AccentColor")).toString(), kDefaultAccent);
 	m_borderColor = coerceColor(reg.value(QStringLiteral("BorderColor")).toString(), kDefaultBorder);
 	m_settingsBackgroundColor = coerceColor(reg.value(QStringLiteral("SettingsBackgroundColor")).toString(), kDefaultSettingsBackground);
 	m_dashboardBackgroundColor = coerceColor(reg.value(QStringLiteral("DashboardBackgroundColor")).toString(), kDefaultDashboardBackground);
+}
+
+void CSettingsController::saveRuntimePreference(bool openXR)
+{
+	m_runtime = openXR ? OpenXR : OpenVR;
+	QSettings reg(QStringLiteral("HKEY_CURRENT_USER\\Software\\Revived"), QSettings::NativeFormat);
+	reg.setValue(QStringLiteral("RuntimePreference"), openXR ? QStringLiteral("OpenXR") : QStringLiteral("OpenVR"));
+	emit settingsChanged();
 }
 
 QString CSettingsController::apply()
@@ -115,7 +126,7 @@ void CSettingsController::restoreDefaults()
 	reg.remove(QStringLiteral("SettingsBackgroundColor"));
 	reg.remove(QStringLiteral("DashboardBackgroundColor"));
 
-	m_runtime = OpenVR;
+	m_runtime = IsOpenXRRuntimeInstalled() ? OpenXR : OpenVR;
 	m_metaHorizonPath.clear();
 	m_gamesLibraryPath.clear();
 	m_accentColor = kDefaultAccent;

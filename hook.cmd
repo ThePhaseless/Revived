@@ -23,7 +23,7 @@ set /p openxr="Use OpenXR runtime? (y/N): "
 if /i "%openxr%"=="y" (
 	reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\%exe%" /v Debugger /t REG_SZ /d "%~dp0ReviveInjector.exe /openxr /debug"
 ) else (
-	reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\%exe%" /v Debugger /t REG_SZ /d "%~dp0ReviveInjector.exe /debug"
+	reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\%exe%" /v Debugger /t REG_SZ /d "%~dp0ReviveInjector.exe /openvr /debug"
 )
 if %errorlevel% neq 0 echo Right-click this script and select "Run as administrator" to try again
 pause
