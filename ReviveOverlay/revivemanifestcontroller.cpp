@@ -13,6 +13,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QProcess>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QUrl>
 
@@ -231,7 +232,6 @@ CReviveManifestController::CReviveManifestController()
 	: BaseClass()
 	, m_appFile(QCoreApplication::applicationDirPath() + "/app.vrmanifest")
 	, m_manifestFile(QCoreApplication::applicationDirPath() + "/revive.vrmanifest")
-	, m_supportFile(QCoreApplication::applicationDirPath() + "/support.vrmanifest")
 	, m_bLibraryFound(false)
 	, m_bUseOpenXR(false)
 {
@@ -258,10 +258,10 @@ bool CReviveManifestController::Init()
 	}
 
 #ifndef DEBUG
-	// Add application and support manifest
+	// Add application manifest
 	AddApplicationManifest(m_appFile);
-	AddApplicationManifest(m_supportFile);
 #endif
+	LoadSupportApps();
 
 	// Ensure the auto-launch flag is set
 	if (vr::VRApplications() && vr::VRApplications()->SetApplicationAutoLaunch(AppKey, true) != vr::VRApplicationError_None)
@@ -356,6 +356,41 @@ bool CReviveManifestController::AddApplicationManifest(QFile& file)
 	qDebug("Loaded manifest: %s", qUtf8Printable(filePath));
 
 	return true;
+}
+
+void CReviveManifestController::RemoveApplicationManifest(const QString& filePath)
+{
+	if (vr::VRApplications())
+		vr::VRApplications()->RemoveApplicationManifest(qPrintable(QDir::toNativeSeparators(filePath)));
+}
+
+void CReviveManifestController::LoadSupportApps()
+{
+	QString appDir = QCoreApplication::applicationDirPath();
+	QString basePath = DetectBasePath();
+	QRegularExpression executable(R"(^/base (.+?\.exe))");
+
+#ifndef DEBUG
+	// Older versions registered all support apps from a single manifest
+	RemoveApplicationManifest(appDir + "/support.vrmanifest");
+#endif
+
+	for (const QString& appKey : m_supportArgs.keys())
+	{
+		QString path = executable.match(m_supportArgs[appKey]).captured(1);
+		bool exists = !basePath.isEmpty() && QFile::exists(QDir::fromNativeSeparators(basePath + path));
+		QFile manifest(appDir + "/support-" + appKey.mid(qstrlen(AppPrefix)) + ".vrmanifest");
+
+		if (!exists)
+			m_supportArgs.remove(appKey);
+
+#ifndef DEBUG
+		if (exists)
+			AddApplicationManifest(manifest);
+		else
+			RemoveApplicationManifest(manifest.fileName());
+#endif
+	}
 }
 
 bool CReviveManifestController::LoadDocument()
@@ -484,6 +519,11 @@ bool CReviveManifestController::launchApplication(const QString &canonicalName)
 bool CReviveManifestController::fileExists(const QString &url)
 {
 	return QFile::exists(QUrl(url).toLocalFile());
+}
+
+bool CReviveManifestController::isSupportAppAvailable(const QString &canonicalName)
+{
+	return m_supportArgs.contains(AppPrefix + canonicalName);
 }
 
 bool CReviveManifestController::isApplicationInstalled(const QString &canonicalName)

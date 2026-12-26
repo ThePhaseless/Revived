@@ -1,0 +1,17 @@
+{
+    "applications": [
+        {
+            "app_key": "revive.app.oculus-worlds",
+            "action_manifest_path": "Input/action_manifest.json",
+            "arguments": "/app oculus-worlds /base \"Support/oculus-worlds/Home2/Binaries/Win64/Home2-Win64-Shipping.exe\"",
+            "binary_path_windows": "ReviveInjector.exe",
+            "image_path": "SupportAssets/oculus-worlds/cover_landscape_image.jpg",
+            "launch_type": "binary",
+            "strings": {
+                "en_us": {
+                    "name": "Oculus Home"
+                }
+            }
+        }
+    ]
+}
