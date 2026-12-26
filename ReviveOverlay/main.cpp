@@ -104,13 +104,9 @@ int main(int argc, char *argv[])
 		qDebug("Failed to initialize the Oculus OAuth token");
 
 	// Apply persisted runtime preference
-	CReviveManifestController::SharedInstance()->UseOpenXR(
-		CSettingsController::SharedInstance()->runtimePreference() == CSettingsController::OpenXR
-	);
+	CReviveManifestController::SharedInstance()->UseOpenXR(CSettingsController::SharedInstance()->isOpenXRSaved());
 	QObject::connect(CSettingsController::SharedInstance(), &CSettingsController::settingsChanged, []() {
-		CReviveManifestController::SharedInstance()->UseOpenXR(
-			CSettingsController::SharedInstance()->runtimePreference() == CSettingsController::OpenXR
-		);
+		CReviveManifestController::SharedInstance()->UseOpenXR(CSettingsController::SharedInstance()->isOpenXRSaved());
 	});
 
 	// Create a QML engine.

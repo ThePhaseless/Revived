@@ -28,6 +28,7 @@ HEADERS  += \
     qquickwindowscaled.h \
     revivemanifestcontroller.h \
     revivesettings.h \
+    pathutils.h \
     settingscontroller.h \
     trayiconcontroller.h \
     updatechecker.h \

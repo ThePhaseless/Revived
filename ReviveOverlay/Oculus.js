@@ -31,8 +31,7 @@ function createObjects() {
     }
 }
 
-function generateManifest(manifest, library) {
-    console.log("Generating manifest for " + manifest["canonicalName"]);
+function getLaunchFile(manifest) {
     var launch = manifest["launchFile"];
 
     // Find the true executable for Unreal Engine games
@@ -51,7 +50,12 @@ function generateManifest(manifest, library) {
 
     // Replace the forward slashes with backslashes as used by Windows
     // TODO: Move this to the injector
-    launch = launch.replace(/\//g, '\\');
+    return launch.replace(/\//g, '\\');
+}
+
+function generateManifest(manifest, library) {
+    console.log("Generating manifest for " + manifest["canonicalName"]);
+    var launch = getLaunchFile(manifest);
 
     var parameters = "";
     if (manifest["launchParameters"] != "" && manifest["launchParameters"] != "None" && manifest["launchParameters"] != null)
@@ -140,7 +144,7 @@ function isGameOnDisk(manifest, manifestURL) {
     if (!manifest["launchFile"])
         return true;
 
-    var path = manifest["canonicalName"] + "/" + manifest["launchFile"].replace(/\\/g, "/");
+    var path = manifest["canonicalName"] + "/" + getLaunchFile(manifest).replace(/\\/g, "/");
     var libraryURL = manifestURL.toString().replace(/Manifests\/[^\/]*$/, "");
     return Revive.fileExists(libraryURL + "Software/" + path.split("/").map(encodeURIComponent).join("/"));
 }

@@ -33,6 +33,7 @@ public:
 
 	Q_INVOKABLE void setRuntimePreference(int value) { m_runtime = value; }
 	void saveRuntimePreference(bool openXR);
+	bool isOpenXRSaved() const;
 	Q_INVOKABLE void setMetaHorizonPath(const QString &path) { m_metaHorizonPath = path; }
 	Q_INVOKABLE void setGamesLibraryPath(const QString &path) { m_gamesLibraryPath = path; }
 	Q_INVOKABLE void setAccentColor(const QString &color) { m_accentColor = color; }
