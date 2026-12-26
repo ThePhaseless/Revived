@@ -5,6 +5,27 @@ Revived is a fork of [LibreVR/Revive](https://github.com/LibreVR/Revive) picking
 All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Revive (OpenVR runtime only): diagnostic log `LibRevive_<game>.txt` in the data folder, with the headset's field of view and eye transforms, the texture sizes the game requests, created swapchains and changes to the submitted eye layers.
+- ReviveInjector: `/openvr` forces the OpenVR runtime, like `/openxr` forces OpenXR. hook.cmd uses it when OpenVR is chosen.
+
+### Fixed
+
+- Revive: input focus, dashboard visibility and connected controllers are re-read on every session status poll, so a game no longer stays without input focus after the SteamVR dashboard closes (Lone Echo II's UI pointer not coming back).
+- Revive: pose conversion falls back to predicting from the current time when the compositor has no poses for the requested frame, no longer divides by a zero time step, reports non-finite poses as untracked and holds the last known pose on tracking loss.
+- ReviveOverlay: saving the settings page no longer empties the game list on the next start.
+- ReviveOverlay: until a runtime is saved, the settings page shows the one that is actually used. The tray toggle now saves its choice, so games started from SteamVR follow it.
+- ReviveOverlay: games whose executable is gone no longer get a tile.
+- ReviveOverlay: Unreal games without a shipping executable no longer start their crash reporter or web helper instead of the game.
+- ReviveOverlay: First Contact, Touch Tutorial, Dreamdeck and Oculus Home only get a tile when their support files exist, so versions installed as library apps start.
+- ReviveOverlay, ReviveInjector: libraries whose path is stored as an NT volume GUID are found.
+- ReviveOverlay: desktop shortcuts work when OpenXR is selected.
+- Installer: the Visual C++ runtime is installed again.
+- Build fixes for VS2022.
+
 ## [3.4.0] - 2026-04-24
 
 ### Added
