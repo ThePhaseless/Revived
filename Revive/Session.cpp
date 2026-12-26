@@ -155,6 +155,11 @@ void ovrHmdStruct::UpdateStatus()
 		OutputDebugStringA("\n");
 #endif
 	}
+
+	// IsInputAvailable() can still be false right after DashboardDeactivated
+	Status.HasInputFocus = vr::VRSystem()->IsInputAvailable();
+	Status.OverlayPresent = vr::VROverlay()->IsDashboardVisible();
+	Input->UpdateConnectedControllers();
 }
 
 void ovrHmdStruct::UpdateHmdDesc()
